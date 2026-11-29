@@ -1,5 +1,350 @@
 {
-  "generatedAt": null,
-  "sources": [],
-  "gigs": []
+  "generatedAt": "2026-11-29T10:58:12.460Z",
+  "sources": [
+    {
+      "key": "crescent",
+      "name": "The Crescent",
+      "url": "https://thecrescentyork.com/events/categories/gigs/",
+      "status": "ok",
+      "count": 2,
+      "fetchedAt": "2026-11-29T10:58:11.127Z"
+    },
+    {
+      "key": "pocklington",
+      "name": "Pocklington Arts Centre",
+      "url": "https://pocklingtonartscentre.co.uk/music/",
+      "status": "ok",
+      "count": 11,
+      "fetchedAt": "2026-11-29T10:58:12.455Z"
+    }
+  ],
+  "gigs": [
+    {
+      "id": "ext-crescent-focus-2",
+      "slug": "focus-2",
+      "act": "Focus",
+      "artists": [
+        "Focus"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "york",
+      "venueName": "The Crescent",
+      "venueSlug": "the-crescent",
+      "date": "2026-11-29",
+      "startTime": "18:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://thecrescentyork.com/events/focus-2/",
+      "bookingUrl": null,
+      "bookingSource": null,
+      "source": "crescent"
+    },
+    {
+      "id": "ext-pocklington-flyte",
+      "slug": "flyte",
+      "act": "Flyte",
+      "artists": [
+        "Flyte"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2026-12-02",
+      "startTime": "20:00",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/flyte/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/shows/1173694442/events",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-crescent-flowerden-bargestra-christmas-show",
+      "slug": "flowerden-bargestra-christmas-show",
+      "act": "Flowerden + Bargestra Christmas Show!",
+      "artists": [
+        "Flowerden",
+        "Bargestra Christmas Show!"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "york",
+      "venueName": "The Crescent",
+      "venueSlug": "the-crescent",
+      "date": "2026-12-03",
+      "startTime": "19:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://thecrescentyork.com/events/flowerden-bargestra-christmas-show/",
+      "bookingUrl": null,
+      "bookingSource": null,
+      "source": "crescent"
+    },
+    {
+      "id": "ext-pocklington-salt-house",
+      "slug": "salt-house",
+      "act": "Salt House",
+      "artists": [
+        "Salt House"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2026-12-04",
+      "startTime": "19:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/salt-house/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173687526",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-billy-lockett",
+      "slug": "billy-lockett",
+      "act": "Billy Lockett",
+      "artists": [
+        "Billy Lockett"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-02-12",
+      "startTime": "20:00",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/billy-lockett/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173694186",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-paul-jones-dave-kelly",
+      "slug": "paul-jones-dave-kelly",
+      "act": "Paul Jones & Dave Kelly",
+      "artists": [
+        "Paul Jones & Dave Kelly"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-02-18",
+      "startTime": "19:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/paul-jones-dave-kelly/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173696496",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-andy-fairweather-low-the-lowriders-2",
+      "slug": "andy-fairweather-low-the-lowriders-2",
+      "act": "Andy Fairweather Low & The Lowriders",
+      "artists": [
+        "Andy Fairweather Low & The Lowriders"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-02-20",
+      "startTime": "20:00",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/andy-fairweather-low-the-lowriders-2/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173694887",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-john-bramwell-i-am-kloot",
+      "slug": "john-bramwell-i-am-kloot",
+      "act": "John Bramwell [I Am Kloot]",
+      "artists": [
+        "John Bramwell [I Am Kloot]"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-03-11",
+      "startTime": "20:00",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/john-bramwell-i-am-kloot/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173694904",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-china-crisis-being-in-love",
+      "slug": "china-crisis-being-in-love",
+      "act": "China Crisis: Being in Love Tour",
+      "artists": [
+        "China Crisis: Being in Love Tour"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-03-13",
+      "startTime": "20:00",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/china-crisis-being-in-love/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173695678",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-catrin-finch-and-aoife-ni-bhriain-bright-lights",
+      "slug": "catrin-finch-and-aoife-ni-bhriain-bright-lights",
+      "act": "Catrin Finch and Aoife Ní Bhriain",
+      "artists": [
+        "Catrin Finch and Aoife Ní Bhriain"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-03-18",
+      "startTime": "19:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/catrin-finch-and-aoife-ni-bhriain-bright-lights/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173695682",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-chesney-hawkes-2",
+      "slug": "chesney-hawkes-2",
+      "act": "Chesney Hawkes",
+      "artists": [
+        "Chesney Hawkes"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-04-14",
+      "startTime": "19:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/chesney-hawkes-2/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/shows/1173694749/events",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-chesney-hawkes",
+      "slug": "chesney-hawkes",
+      "act": "Chesney Hawkes",
+      "artists": [
+        "Chesney Hawkes"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-04-16",
+      "startTime": "19:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/chesney-hawkes/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/shows/1173694749/events",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-annie-dressner",
+      "slug": "annie-dressner",
+      "act": "Annie Dressner with Full Band",
+      "artists": [
+        "Annie Dressner",
+        "Full Band"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-04-23",
+      "startTime": "20:00",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/annie-dressner/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173695055",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    }
+  ]
 }
