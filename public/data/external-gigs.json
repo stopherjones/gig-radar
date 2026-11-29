@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-29T10:58:12.460Z",
+  "generatedAt": "2026-11-29T12:15:46.821Z",
   "sources": [
     {
       "key": "crescent",
       "name": "The Crescent",
       "url": "https://thecrescentyork.com/events/categories/gigs/",
-      "status": "ok",
+      "status": "stale",
       "count": 2,
-      "fetchedAt": "2026-11-29T10:58:11.127Z"
+      "error": "HTTP 403 for https://thecrescentyork.com/events/categories/gigs/"
     },
     {
       "key": "pocklington",
@@ -15,7 +15,7 @@
       "url": "https://pocklingtonartscentre.co.uk/music/",
       "status": "ok",
       "count": 11,
-      "fetchedAt": "2026-11-29T10:58:12.455Z"
+      "fetchedAt": "2026-11-29T12:15:46.730Z"
     }
   ],
   "gigs": [
