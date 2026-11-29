@@ -174,71 +174,98 @@ async function fetchJson(url) {
   return JSON.parse(await fetchText(url));
 }
 
-// ---------- The Crescent (The Events Calendar) ----------
+// ---------- The Crescent (The Events Calendar, list view, paginated) ----------
+
+const CRESCENT_MAX_PAGES = 20;
 
 async function scrapeCrescent(src, todayIso) {
-  try {
-    const events = await fetchCrescentRest(src, todayIso);
-    if (events.length > 0) return events;
-    console.warn('[crescent] REST API returned no gig events; trying HTML listing');
-  } catch (err) {
-    console.warn(`[crescent] REST API failed (${err.message}); trying HTML listing`);
-  }
-  return parseCrescentHtml(await fetchText(src.listingUrl), todayIso);
-}
-
-export async function fetchCrescentRest(src, todayIso) {
-  const events = [];
-  let next = `${src.base}/wp-json/tribe/events/v1/events?categories=gigs&per_page=50&start_date=${todayIso}`;
-  for (let page = 0; next && page < 10; page++) {
-    const data = await fetchJson(next);
-    for (const ev of data.events ?? []) {
-      // Guard: only keep events that really are in a gig category.
-      const cats = (ev.categories ?? []).map((c) => `${c.name ?? ''} ${c.slug ?? ''}`);
-      if (!cats.some((c) => /gig/i.test(c))) continue;
-
-      const start = ev.start_date ?? '';
-      const time = start.slice(11, 16);
-      events.push({
-        title: cleanTitle(ev.title ?? ''),
-        url: ev.url,
-        date: start.slice(0, 10),
-        startTime: time && time !== '00:00' ? time : null,
-        price: decodeEntities(ev.cost ?? '').trim() || null,
-        summary: truncate(stripHtml(ev.excerpt || ev.description || ''), MAX_SUMMARY),
-        bookingUrl: ev.website || null,
-        categories: cats,
-      });
-    }
-    next = data.next_rest_url || null;
-  }
-  return events;
-}
-
-export function parseCrescentHtml(html, todayIso) {
   const found = new Map();
-  // Each listing title is a heading link; its date line sits just before it.
-  const headingRe = /<h2[^>]*>\s*<a[^>]*href="(https:\/\/thecrescentyork\.com\/events\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
-  for (const m of html.matchAll(headingRe)) {
+  let url = src.listingUrl;
+  for (let page = 1; url && page <= CRESCENT_MAX_PAGES; page++) {
+    let html;
+    try {
+      html = await fetchText(url);
+    } catch (err) {
+      // Page 1 must work. A later page failing usually just means we are past the last page.
+      if (page === 1) throw err;
+      break;
+    }
+    const cards = parseCrescentHtml(html, todayIso);
+    const before = found.size;
+    for (const c of cards) if (!found.has(c.url)) found.set(c.url, c);
+    console.log(`[crescent] page ${page}: ${cards.length} cards, ${found.size - before} new`);
+    if (found.size === before) break;
+    url = findNextPageUrl(html, src.listingUrl, page + 1);
+  }
+  return [...found.values()];
+}
+
+/** Uses the rel="next" / "next" class link if present, otherwise The Events Calendar's /page/N/ pattern. */
+export function findNextPageUrl(html, listingUrl, nextPage) {
+  for (const tag of html.matchAll(/<a\s[^>]*>/gi)) {
+    const href = attr(tag[0], 'href');
+    const rel = attr(tag[0], 'rel') || '';
+    const cls = attr(tag[0], 'class') || '';
+    if (href && (/\bnext\b/i.test(rel) || /\bnext\b/i.test(cls))) {
+      return new URL(href, listingUrl).href;
+    }
+  }
+  return new URL(`page/${nextPage}/`, listingUrl).href;
+}
+
+/**
+ * Each event is a heading link to /events/<slug>/. The start date sits in a
+ * <time datetime="YYYY-MM-DD"> just before it (ISO, so no year inference is needed),
+ * with the start time in the text after it. The category tag ("Gigs") is read
+ * from the card when present.
+ */
+export function parseCrescentHtml(html, todayIso) {
+  const headingRe = /<h[1-6][^>]*>\s*<a[^>]*href="(https:\/\/thecrescentyork\.com\/events\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  const headings = [...html.matchAll(headingRe)];
+  const cards = [];
+  const seen = new Set();
+
+  headings.forEach((m, i) => {
     const url = decodeEntities(m[1]);
-    if (found.has(url)) continue;
-    const before = html.slice(Math.max(0, m.index - 800), m.index);
-    const d = [...before.matchAll(DATE_RE_CRESCENT)].at(-1);
-    if (!d) continue;
-    const date = inferIsoDate(Number(d[1]), MONTHS[d[2].slice(0, 3).toLowerCase()], null, todayIso);
-    if (!date) continue;
-    found.set(url, {
+    if (seen.has(url)) return;
+    seen.add(url);
+
+    const from = Math.max(0, m.index - 1500);
+    const before = html.slice(from, m.index);
+    const dt = [...before.matchAll(/datetime="(\d{4}-\d{2}-\d{2})/gi)].at(-1);
+
+    let date = null;
+    let startTime = null;
+    if (dt) {
+      date = dt[1];
+      const after = html.slice(from + dt.index, from + dt.index + 400);
+      const t = after.match(/(\d{1,2}):(\d{2})\s*(am|pm)/i);
+      if (t) startTime = toTime24(t[1], t[2], t[3]);
+    } else {
+      const d = [...before.matchAll(DATE_RE_CRESCENT)].at(-1);
+      if (d) {
+        date = inferIsoDate(Number(d[1]), MONTHS[d[2].slice(0, 3).toLowerCase()], null, todayIso);
+        startTime = toTime24(d[3], d[4], d[5]);
+      }
+    }
+    if (!date || date < todayIso) return;
+
+    const cardEnd = headings[i + 1]?.index ?? m.index + 2500;
+    const card = html.slice(m.index, cardEnd);
+    const categories = /rel="tag"[^>]*>\s*Gigs\s*</i.test(card) ? ['Gigs'] : [];
+
+    cards.push({
       title: cleanTitle(stripHtml(m[2])),
       url,
       date,
-      startTime: toTime24(d[3], d[4], d[5]),
+      startTime,
       price: null,
       summary: null,
       bookingUrl: null,
-      categories: [],
+      categories,
     });
-  }
-  return [...found.values()];
+  });
+  return cards;
 }
 
 // ---------- Pocklington Arts Centre (Elementor cards) ----------

@@ -27,7 +27,7 @@ CHANGED
 
 ## How it works
 
-- The Crescent: tries the Events Calendar REST API (/wp-json/tribe/events/v1/events) filtered to gig categories. If that returns nothing, it parses the /events/categories/gigs/ HTML.
+- The Crescent: reads the /events/categories/gigs/ list view and follows every page (rel="next", or /page/N/ as a fallback) until no new events appear. Dates come from the <time datetime> attribute, so no year inference is needed.
 - Pocklington: parses the /music/ listing cards. Their dates have no year, so the year is inferred from the weekday shown (e.g. "Wed 2 Dec"), which keeps the result correct across New Year.
 - Comedy, theatre, open mic, jams, and tribute/cover acts are excluded, the same as the Gigstamp feed. Tribute acts such as Just Radiohead are therefore hidden; remove "tribute" from EXCLUDE_PATTERN if you want them.
 - If a source fails, its previous gigs are kept and it is flagged "stale". The app shows a warning only when a source has no data at all.
@@ -37,6 +37,6 @@ CHANGED
 
 - Saved city filters: users who already saved their active cities (localStorage) will not see York or Pocklington until they tick them in the filter bar. New visitors get them by default.
 - Pocklington pagination: only the first page of /music/ is read. If the page paginates, the scraper needs a page-following step, which I can add once I see the page's pagination markup.
-- If The Crescent returns 0 events, the REST categories slug may differ from "gigs". Check /wp-json/tribe/events/v1/events?categories=gigs in a browser. The HTML fallback should still catch them.
+- If The Crescent returns fewer events than expected, check the log: it prints one line per page. If a page reports 0 cards, the heading or date markup has changed, so compare that page's HTML against parseCrescentHtml.
 - If Pocklington returns 0 events, the card markup has probably changed. Run the scraper, then compare the card HTML against parsePocklingtonHtml.
 - Field name: the event link is stored in gigstampUrl so the existing UI works unchanged. Renaming it would touch every component.
