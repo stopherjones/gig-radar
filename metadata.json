@@ -1,5 +1,5 @@
 {
-  "name": "Northern Gig Radar",
+  "name": "Gig Radar",
   "description": "Personalised live music gig recommendations across Leeds, Manchester, and Sheffield powered by Gigstamp, Setlist.fm, and Spotify.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

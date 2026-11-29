@@ -26,7 +26,7 @@ export function TopBar({
           href="#top"
           className="font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 sm:text-lg"
         >
-          Northern Gig Radar
+          Gig Radar
         </a>
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">

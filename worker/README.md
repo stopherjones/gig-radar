@@ -1,4 +1,4 @@
-# Deploying Northern Gig Radar (GitHub Pages + Cloudflare Worker)
+# Deploying Gig Radar (GitHub Pages + Cloudflare Worker)
 
 ## 1. Deploy the Cloudflare Worker (API Proxy + Secrets)
 
