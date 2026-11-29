@@ -1,3 +1,4 @@
+import { loadExternalGigs, mergeExternalGigs } from './lib/externalGigs';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterBar, type SortMode } from './components/FilterBar';
 import { GigList } from './components/GigList';
@@ -19,7 +20,7 @@ const STORAGE_KEYS = {
   sortMode: 'ngr_sort_mode',
 };
 
-const DEFAULT_CITIES: CitySlug[] = ['leeds', 'manchester', 'sheffield'];
+const DEFAULT_CITIES: CitySlug[] = ['leeds', 'manchester', 'sheffield', 'york', 'pocklington'];
 
 function loadSavedCities(): CitySlug[] {
   try {
@@ -28,7 +29,7 @@ function loadSavedCities(): CitySlug[] {
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
       return parsed.filter((c): c is CitySlug =>
-        c === 'leeds' || c === 'manchester' || c === 'sheffield',
+        c === 'leeds' || c === 'manchester' || c === 'sheffield' || c === 'york' || c === 'pocklington',
       );
     }
   } catch {
@@ -90,12 +91,17 @@ export default function App() {
     setGigsError(null);
 
     try {
-      const resp = await fetch(apiUrl(`/api/gigs${forceRefresh ? '?refresh=1' : ''}`));
+      const [resp, external] = await Promise.all([
+        fetch(apiUrl(`/api/gigs${forceRefresh ? '?refresh=1' : ''}`)),
+        loadExternalGigs(),
+      ]);
       const body = await resp.json();
       if (!resp.ok) {
         throw new Error(body?.error || 'Could not load gig listings.');
       }
-      setGigsData(body as GigsApiResponse);
+      setGigsData(
+        mergeExternalGigs(body as GigsApiResponse, external, new Date().toISOString().slice(0, 10)),
+      );
     } catch (err) {
       setGigsError(err instanceof Error ? err.message : 'Failed to load gigs.');
     } finally {
@@ -367,6 +373,8 @@ export default function App() {
     leeds: 0,
     manchester: 0,
     sheffield: 0,
+    york: 0,
+    pocklington: 0,
   };
 
   return (

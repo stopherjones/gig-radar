@@ -1,9 +1,11 @@
-export type CitySlug = 'leeds' | 'manchester' | 'sheffield';
+export type CitySlug = 'leeds' | 'manchester' | 'sheffield' | 'york' | 'pocklington';
 
 export const CITIES: Array<{ slug: CitySlug; label: string }> = [
   { slug: 'leeds', label: 'Leeds' },
   { slug: 'manchester', label: 'Manchester' },
   { slug: 'sheffield', label: 'Sheffield' },
+  { slug: 'york', label: 'York' },
+  { slug: 'pocklington', label: 'Pocklington' },
 ];
 
 export interface NormalizedGig {

@@ -12,6 +12,8 @@ const CITY_LABELS: Record<ScoredGig['city'], string> = {
   leeds: 'Leeds',
   manchester: 'Manchester',
   sheffield: 'Sheffield',
+  york: 'York',
+  pocklington: 'Pocklington',
 };
 
 export function GigRow({ gig, showDiscoveryBadges = false }: GigRowProps) {
