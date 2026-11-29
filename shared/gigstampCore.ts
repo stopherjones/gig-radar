@@ -41,6 +41,13 @@ const EXCLUDED_CATEGORIES = new Set([
   'cover',
   'tribute',
   'tributes',
+  'openmic',
+  'open-mic',
+  'jamsession',
+  'jam-session',
+  'jamnight',
+  'jam-night',
+  'classical',
 ]);
 
 const COMEDY_PATTERN =
@@ -48,6 +55,8 @@ const COMEDY_PATTERN =
 
 const THEATRE_PATTERN =
   /\b(theatre|theater|pantomime|musical\s+theatre|stage\s+play|cabaret|burlesque|drag\s+show|variety\s+show)\b/i;
+
+const OPEN_MIC_JAM_PATTERN = /\b(open[\s-]?mic|jam\s+(session|night))\b/i;
 
 const TRIBUTE_COVER_PATTERN =
   /\b(tribute\s+(act|band|show|night|to)|covers?\s+(band|night|party|duo|trio)|performing\s+the\s+(music|hits|songs)\s+of|celebrating\s+the\s+music\s+of|ultimate\s+tribute)\b/i;
@@ -134,6 +143,9 @@ function shouldExcludeGig(raw: RawGigstampGig): boolean {
     return true;
   }
   if (THEATRE_PATTERN.test(combined) || /\b(theatre|theater|panto)\b/i.test(slug)) {
+    return true;
+  }
+  if (OPEN_MIC_JAM_PATTERN.test(combined) || OPEN_MIC_JAM_PATTERN.test(slug)) {
     return true;
   }
   if (
@@ -245,7 +257,7 @@ function normalizeGig(raw: RawGigstampGig, city: CitySlug): NormalizedGig | null
 async function fetchCityGigs(city: CitySlug, todayIso: string): Promise<NormalizedGig[]> {
   const url = new URL(`https://www.gigstamp.co.uk/api/v1/cities/${city}/gigs`);
   url.searchParams.set('from', todayIso);
-  url.searchParams.set('limit', '150');
+  url.searchParams.set('limit', '500');
   url.searchParams.set('covers', 'false');
 
   const response = await fetch(url.toString(), {

@@ -37,7 +37,7 @@ async function startServer() {
     });
   });
 
-  // Gigstamp proxy (Leeds, Manchester, Sheffield; excludes comedy, theatre, covers, tributes)
+  // Gigstamp proxy (Leeds, Manchester, Sheffield; excludes comedy, theatre, open mic, jams, covers, classical, and tributes)
   app.get('/api/gigs', async (req, res) => {
     try {
       const force = req.query.refresh === '1';
