@@ -93,7 +93,7 @@ export async function fetchSetlistFmHistory(
   const apiKey = rawApiKey?.trim();
   if (!apiKey) {
     throw new SetlistFmError(
-      'SETLIST_FM_API_KEY is not configured in server secrets.',
+      'Setlist.fm API key is not configured in server secrets.',
       503,
       'MISSING_API_KEY',
     );

@@ -32,7 +32,7 @@ jobs:
 
       - name: Build static site
         env:
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://gig-radar-api.chrisjones59.workers.dev' }}
         run: npm run build
 
       - name: Upload Pages artifact

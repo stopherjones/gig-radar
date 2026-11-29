@@ -1,14 +1,14 @@
-name = "northern-gig-radar-api"
+name = "gig-radar-api"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
 
 [vars]
 # Comma-separated list of allowed frontend origins (no trailing slash).
 # Example: "https://your-github-username.github.io,http://localhost:3000"
-ALLOWED_ORIGINS = "https://your-github-username.github.io,http://localhost:3000"
+ALLOWED_ORIGINS = "https://stopherjones.github.io,http://localhost:3000"
 
 # Set these secrets via `npx wrangler secret put <NAME>` (never commit values here):
-# - SETLIST_FM_API_KEY
+# - SETLISTFM_API_KEY (or the legacy SETLIST_FM_API_KEY)
 # - SPOTIFY_CLIENT_ID
 # - SPOTIFY_CLIENT_SECRET
 # - SESSION_SECRET   (generate with: openssl rand -hex 32)

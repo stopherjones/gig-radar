@@ -112,7 +112,7 @@ export function SourcesBar({
         <div className="mx-auto max-w-6xl border-t border-slate-200/80 px-4 py-2 text-xs text-amber-800 bg-amber-50/70 sm:px-6">
           {status?.hasSetlistKey === false && (
             <p>
-              Setlist.fm sync requires <code className="font-mono">SETLIST_FM_API_KEY</code> in your server or Cloudflare Worker secrets.
+              Setlist.fm sync requires <code className="font-mono">SETLISTFM_API_KEY</code> in Cloudflare Worker secrets.
             </p>
           )}
           {setlistError && <p>{setlistError}</p>}

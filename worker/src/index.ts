@@ -16,11 +16,16 @@ import {
 } from './crypto.ts';
 
 export interface Env {
+  SETLISTFM_API_KEY?: string;
   SETLIST_FM_API_KEY?: string;
   SPOTIFY_CLIENT_ID?: string;
   SPOTIFY_CLIENT_SECRET?: string;
   SESSION_SECRET?: string;
   ALLOWED_ORIGINS?: string;
+}
+
+function getSetlistApiKey(env: Env): string | undefined {
+  return env.SETLISTFM_API_KEY?.trim() || env.SETLIST_FM_API_KEY?.trim();
 }
 
 function getAllowedOrigins(env: Env): string[] {
@@ -107,7 +112,7 @@ export default {
     if (request.method === 'GET' && url.pathname === '/api/status') {
       return jsonResponse(
         {
-          hasSetlistKey: Boolean(env.SETLIST_FM_API_KEY?.trim()),
+          hasSetlistKey: Boolean(getSetlistApiKey(env)),
           hasSpotifyConfig: Boolean(getSpotifyCreds(env) && env.SESSION_SECRET?.trim()),
         },
         200,
@@ -133,7 +138,7 @@ export default {
     if (request.method === 'GET' && url.pathname === '/api/setlistfm/history') {
       const username = url.searchParams.get('username') || '';
       try {
-        const history = await fetchSetlistFmHistory(username, env.SETLIST_FM_API_KEY);
+        const history = await fetchSetlistFmHistory(username, getSetlistApiKey(env));
         return jsonResponse(history, 200, allowedOrigin);
       } catch (err) {
         if (err instanceof SetlistFmError) {

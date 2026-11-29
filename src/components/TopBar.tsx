@@ -68,7 +68,7 @@ export function TopBar({
               title={
                 hasSpotifyConfig
                   ? 'Connect your Spotify account to highlight liked and recommended artists'
-                  : 'Configure SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in AI Studio Secrets'
+                  : 'Configure SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, and SESSION_SECRET in Cloudflare Worker secrets'
               }
               className="rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
             >
