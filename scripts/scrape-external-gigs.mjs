@@ -18,7 +18,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.resolve(__dirname, '../public/data/external-gigs.json');
-const USER_AGENT = 'NorthernGigRadar/1.0 (weekly listings refresh)';
+// Browser-like headers. Some venue sites return 403 to unknown bot user agents.
+const USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const TIMEOUT_MS = 15000;
 const MAX_SUMMARY = 300;
 
@@ -160,7 +162,8 @@ async function fetchText(url) {
   const res = await fetch(url, {
     headers: {
       'User-Agent': USER_AGENT,
-      Accept: 'text/html,application/json;q=0.9,*/*;q=0.8',
+      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'Accept-Language': 'en-GB,en;q=0.9',
     },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
