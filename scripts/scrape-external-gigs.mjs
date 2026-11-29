@@ -18,9 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.resolve(__dirname, '../public/data/external-gigs.json');
-// Browser-like headers. Some venue sites return 403 to unknown bot user agents.
-const USER_AGENT =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+const USER_AGENT = 'NorthernGigRadar/1.0 (weekly listings refresh)';
 const TIMEOUT_MS = 15000;
 const MAX_SUMMARY = 300;
 
@@ -31,6 +29,7 @@ const WEEKDAYS = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
 const EXCLUDE_PATTERN =
   /\b(comedy|comedian|stand-?up|theatre|theater|pantomime|panto|open[\s-]?mic|jam\s+(session|night)|tribute|covers?\s+band|cabaret|burlesque|drag\s+show)\b/i;
 
+const DATE_RE_CRESCENT = /(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s*@\s*(\d{1,2}):(\d{2})\s*(am|pm)/gi;
 const DATE_RE_POCKLINGTON =
   /(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})[.:](\d{2})\s*(am|pm)/gi;
 
@@ -42,6 +41,7 @@ const SOURCES = [
     venueName: 'The Crescent',
     venueSlug: 'the-crescent',
     bookingSource: 'The Crescent',
+    base: 'https://thecrescentyork.com',
     listingUrl: 'https://thecrescentyork.com/events/categories/gigs/',
     scrape: scrapeCrescent,
   },
@@ -162,8 +162,7 @@ async function fetchText(url) {
   const res = await fetch(url, {
     headers: {
       'User-Agent': USER_AGENT,
-      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      'Accept-Language': 'en-GB,en;q=0.9',
+      Accept: 'text/html,application/json;q=0.9,*/*;q=0.8',
     },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
@@ -177,7 +176,6 @@ async function fetchJson(url) {
 
 // ---------- The Crescent (The Events Calendar, list view, paginated) ----------
 
-const DATE_RE_CRESCENT = /(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s*@\s*(\d{1,2}):(\d{2})\s*(am|pm)/gi;
 const CRESCENT_MAX_PAGES = 20;
 
 async function scrapeCrescent(src, todayIso) {
