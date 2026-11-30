@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-29T19:57:21.253Z",
+  "generatedAt": "2026-11-30T19:14:55.911Z",
   "sources": [
     {
       "key": "crescent",
       "name": "The Crescent",
       "url": "https://thecrescentyork.com/events/categories/gigs/",
       "status": "stale",
-      "count": 2,
+      "count": 1,
       "error": "HTTP 403 for https://thecrescentyork.com/events/categories/gigs/"
     },
     {
@@ -15,35 +15,10 @@
       "url": "https://pocklingtonartscentre.co.uk/music/",
       "status": "ok",
       "count": 11,
-      "fetchedAt": "2026-11-29T19:57:21.247Z"
+      "fetchedAt": "2026-11-30T19:14:55.892Z"
     }
   ],
   "gigs": [
-    {
-      "id": "ext-crescent-focus-2",
-      "slug": "focus-2",
-      "act": "Focus",
-      "artists": [
-        "Focus"
-      ],
-      "support": null,
-      "category": "original",
-      "scale": "grassroots",
-      "city": "york",
-      "venueName": "The Crescent",
-      "venueSlug": "the-crescent",
-      "date": "2026-11-29",
-      "startTime": "18:30",
-      "price": null,
-      "genres": [
-        "Live Music"
-      ],
-      "summary": null,
-      "gigstampUrl": "https://thecrescentyork.com/events/focus-2/",
-      "bookingUrl": null,
-      "bookingSource": null,
-      "source": "crescent"
-    },
     {
       "id": "ext-pocklington-flyte",
       "slug": "flyte",
