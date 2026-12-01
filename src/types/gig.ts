@@ -27,6 +27,7 @@ export interface NormalizedGig {
   gigstampUrl: string;
   bookingUrl: string | null;
   bookingSource: string | null;
+  updatedAt?: string | null;
 }
 
 export interface GigsApiResponse {

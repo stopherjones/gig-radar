@@ -31,6 +31,7 @@ interface RawGigstampGig {
     source?: string | null;
   } | null;
   summary?: string | null;
+  updatedAt?: string | null;
 }
 
 const EXCLUDED_CATEGORIES = new Set([
@@ -251,6 +252,7 @@ function normalizeGig(raw: RawGigstampGig, city: CitySlug): NormalizedGig | null
     gigstampUrl,
     bookingUrl,
     bookingSource: raw.booking?.source || null,
+    updatedAt: raw.updatedAt || null,
   };
 }
 
@@ -295,6 +297,8 @@ export async function getNorthernGigs(forceRefresh = false): Promise<GigsApiResp
     leeds: 0,
     manchester: 0,
     sheffield: 0,
+    york: 0,
+    pocklington: 0,
   };
 
   const results = await Promise.allSettled(

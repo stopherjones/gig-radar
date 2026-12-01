@@ -9,6 +9,7 @@ interface FilterBarProps {
   sortMode: SortMode;
   searchQuery: string;
   onlyMatches: boolean;
+  onlyNew: boolean;
   onlyVisitedVenues: boolean;
   onlySeenArtists: boolean;
   hasSpotify: boolean;
@@ -17,6 +18,7 @@ interface FilterBarProps {
   onChangeSort: (sort: SortMode) => void;
   onChangeSearch: (q: string) => void;
   onToggleOnlyMatches: () => void;
+  onToggleOnlyNew: () => void;
   onToggleOnlyVisitedVenues: () => void;
   onToggleOnlySeenArtists: () => void;
 }
@@ -27,6 +29,7 @@ export function FilterBar({
   sortMode,
   searchQuery,
   onlyMatches,
+  onlyNew,
   onlyVisitedVenues,
   onlySeenArtists,
   hasSpotify,
@@ -35,6 +38,7 @@ export function FilterBar({
   onChangeSort,
   onChangeSearch,
   onToggleOnlyMatches,
+  onToggleOnlyNew,
   onToggleOnlyVisitedVenues,
   onToggleOnlySeenArtists,
 }: FilterBarProps) {
@@ -130,6 +134,18 @@ export function FilterBar({
         {(hasSpotify || hasSetlist) && (
           <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
             <span className="text-slate-500 mr-1">Filters:</span>
+            <button
+              type="button"
+              aria-pressed={onlyNew}
+              onClick={onToggleOnlyNew}
+              className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                onlyNew
+                  ? 'border-red-700 bg-red-50 text-red-900'
+                  : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              New This Week
+            </button>
             {hasSpotify && (
               <button
                 type="button"

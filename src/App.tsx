@@ -1,4 +1,5 @@
 import { loadExternalGigs, mergeExternalGigs } from './lib/externalGigs';
+import { isNewThisWeek } from './lib/newGigs';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterBar, type SortMode } from './components/FilterBar';
 import { GigList } from './components/GigList';
@@ -81,6 +82,7 @@ export default function App() {
   const [onlyMatches, setOnlyMatches] = useState(false);
   const [onlyVisitedVenues, setOnlyVisitedVenues] = useState(false);
   const [onlySeenArtists, setOnlySeenArtists] = useState(false);
+  const [onlyNew, setOnlyNew] = useState(false);
 
   const fetchGigs = useCallback(async (forceRefresh = false) => {
     if (forceRefresh) {
@@ -279,6 +281,7 @@ export default function App() {
     setSpotifyToken(null);
     setSpotifyProfile(null);
     setOnlyMatches(false);
+    setOnlyNew(false);
   };
 
   const handleToggleCity = (city: CitySlug) => {
@@ -308,6 +311,7 @@ export default function App() {
     setActiveCities(DEFAULT_CITIES);
     setSearchQuery('');
     setOnlyMatches(false);
+    setOnlyNew(false);
     setOnlyVisitedVenues(false);
     setOnlySeenArtists(false);
     try {
@@ -330,6 +334,7 @@ export default function App() {
       if (onlyMatches && gig.matchTier === 'unmatched') return false;
       if (onlyVisitedVenues && !gig.visitedVenue) return false;
       if (onlySeenArtists && !gig.seenArtist) return false;
+      if (onlyNew && !isNewThisWeek(gig.updatedAt)) return false;
       if (query) {
         const haystack = [
           gig.act,
@@ -364,6 +369,7 @@ export default function App() {
     activeCities,
     searchQuery,
     onlyMatches,
+    onlyNew,
     onlyVisitedVenues,
     onlySeenArtists,
     sortMode,
@@ -408,6 +414,7 @@ export default function App() {
         sortMode={sortMode}
         searchQuery={searchQuery}
         onlyMatches={onlyMatches}
+        onlyNew={onlyNew}
         onlyVisitedVenues={onlyVisitedVenues}
         onlySeenArtists={onlySeenArtists}
         hasSpotify={Boolean(spotifyProfile)}
@@ -416,6 +423,7 @@ export default function App() {
         onChangeSort={handleChangeSort}
         onChangeSearch={setSearchQuery}
         onToggleOnlyMatches={() => setOnlyMatches((v) => !v)}
+        onToggleOnlyNew={() => setOnlyNew((v) => !v)}
         onToggleOnlyVisitedVenues={() => setOnlyVisitedVenues((v) => !v)}
         onToggleOnlySeenArtists={() => setOnlySeenArtists((v) => !v)}
       />
