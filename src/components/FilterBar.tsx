@@ -130,22 +130,26 @@ export function FilterBar({
           </div>
         </div>
 
+        {/* Always-available filters */}
+        <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
+            <button
+            type="button"
+            aria-pressed={onlyNew}
+            onClick={onToggleOnlyNew}
+            className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              onlyNew
+                ? 'border-red-700 bg-red-50 text-red-900'
+                : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900'
+            }`}
+            >
+            New This Week
+            </button>
+        </div>
+
         {/* Optional quick history/Spotify toggles when connected */}
         {(hasSpotify || hasSetlist) && (
           <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
             <span className="text-slate-500 mr-1">Filters:</span>
-            <button
-              type="button"
-              aria-pressed={onlyNew}
-              onClick={onToggleOnlyNew}
-              className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                onlyNew
-                  ? 'border-red-700 bg-red-50 text-red-900'
-                  : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              New This Week
-            </button>
             {hasSpotify && (
               <button
                 type="button"
