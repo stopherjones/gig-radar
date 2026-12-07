@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T19:14:55.911Z",
+  "generatedAt": "2026-12-07T19:35:02.837Z",
   "sources": [
     {
       "key": "crescent",
       "name": "The Crescent",
       "url": "https://thecrescentyork.com/events/categories/gigs/",
-      "status": "stale",
-      "count": 1,
+      "status": "error",
+      "count": 0,
       "error": "HTTP 403 for https://thecrescentyork.com/events/categories/gigs/"
     },
     {
@@ -14,87 +14,11 @@
       "name": "Pocklington Arts Centre",
       "url": "https://pocklingtonartscentre.co.uk/music/",
       "status": "ok",
-      "count": 11,
-      "fetchedAt": "2026-11-30T19:14:55.892Z"
+      "count": 10,
+      "fetchedAt": "2026-12-07T19:35:02.828Z"
     }
   ],
   "gigs": [
-    {
-      "id": "ext-pocklington-flyte",
-      "slug": "flyte",
-      "act": "Flyte",
-      "artists": [
-        "Flyte"
-      ],
-      "support": null,
-      "category": "original",
-      "scale": "grassroots",
-      "city": "pocklington",
-      "venueName": "Pocklington Arts Centre",
-      "venueSlug": "pocklington-arts-centre",
-      "date": "2026-12-02",
-      "startTime": "20:00",
-      "price": null,
-      "genres": [
-        "Live Music"
-      ],
-      "summary": null,
-      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/flyte/",
-      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/shows/1173694442/events",
-      "bookingSource": "Pocklington Arts Centre",
-      "source": "pocklington"
-    },
-    {
-      "id": "ext-crescent-flowerden-bargestra-christmas-show",
-      "slug": "flowerden-bargestra-christmas-show",
-      "act": "Flowerden + Bargestra Christmas Show!",
-      "artists": [
-        "Flowerden",
-        "Bargestra Christmas Show!"
-      ],
-      "support": null,
-      "category": "original",
-      "scale": "grassroots",
-      "city": "york",
-      "venueName": "The Crescent",
-      "venueSlug": "the-crescent",
-      "date": "2026-12-03",
-      "startTime": "19:30",
-      "price": null,
-      "genres": [
-        "Live Music"
-      ],
-      "summary": null,
-      "gigstampUrl": "https://thecrescentyork.com/events/flowerden-bargestra-christmas-show/",
-      "bookingUrl": null,
-      "bookingSource": null,
-      "source": "crescent"
-    },
-    {
-      "id": "ext-pocklington-salt-house",
-      "slug": "salt-house",
-      "act": "Salt House",
-      "artists": [
-        "Salt House"
-      ],
-      "support": null,
-      "category": "original",
-      "scale": "grassroots",
-      "city": "pocklington",
-      "venueName": "Pocklington Arts Centre",
-      "venueSlug": "pocklington-arts-centre",
-      "date": "2026-12-04",
-      "startTime": "19:30",
-      "price": null,
-      "genres": [
-        "Live Music"
-      ],
-      "summary": null,
-      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/salt-house/",
-      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173687526",
-      "bookingSource": "Pocklington Arts Centre",
-      "source": "pocklington"
-    },
     {
       "id": "ext-pocklington-billy-lockett",
       "slug": "billy-lockett",
@@ -318,6 +242,31 @@
       "summary": null,
       "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/annie-dressner/",
       "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/ticketbooth/shows/1173695055",
+      "bookingSource": "Pocklington Arts Centre",
+      "source": "pocklington"
+    },
+    {
+      "id": "ext-pocklington-saltburn-smugglers",
+      "slug": "saltburn-smugglers",
+      "act": "Saltburn Smugglers",
+      "artists": [
+        "Saltburn Smugglers"
+      ],
+      "support": null,
+      "category": "original",
+      "scale": "grassroots",
+      "city": "pocklington",
+      "venueName": "Pocklington Arts Centre",
+      "venueSlug": "pocklington-arts-centre",
+      "date": "2027-05-15",
+      "startTime": "19:30",
+      "price": null,
+      "genres": [
+        "Live Music"
+      ],
+      "summary": null,
+      "gigstampUrl": "https://pocklingtonartscentre.co.uk/events/saltburn-smugglers/",
+      "bookingUrl": "https://pocklingtonartscentre.ticketsolve.com/shows/1173696425/events",
       "bookingSource": "Pocklington Arts Centre",
       "source": "pocklington"
     }
